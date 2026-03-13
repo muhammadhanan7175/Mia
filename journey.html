@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Journey — Mian's Group of Companies</title>
+<style>
+/* ═══════════════════════════════════════════
+   MIAN'S GROUP OF COMPANIES — SHARED STYLES
+   ═══════════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --orange: #F97316;
+  --orange-dark: #EA6C0A;
+  --orange-light: rgba(249,115,22,0.1);
+  --dark: #0F172A;
+  --dark-2: #1E293B;
+  --dark-3: #334155;
+  --gray: #64748B;
+  --gray-light: #94A3B8;
+  --bg: #F1F5F9;
+  --bg-light: #F8FAFC;
+  --white: #FFFFFF;
+  --border: #E2E8F0;
+  --green: #10B981;
+  --teal: #0D9488;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; background: var(--white); color: var(--dark); overflow-x: hidden; }
+
+/* ── NAVBAR ─────────────────────────────────────── */
+nav {
+  position: sticky; top: 0; z-index: 1000;
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 60px;
+  height: 80px;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: box-shadow 0.3s;
+}
+nav.scrolled { box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+.nav-logo { text-decoration: none; display: flex; flex-direction: column; }
+.nav-logo .script {
+  font-family: 'Playfair Display', serif; font-size: 34px;
+  font-style: italic; color: var(--orange); font-weight: 700; line-height: 1;
+}
+.nav-logo .tagline {
+  font-size: 9px; letter-spacing: 2.5px; color: var(--gray);
+  font-weight: 500; text-transform: uppercase; margin-top: 1px;
+}
+.nav-links { display: flex; gap: 8px; list-style: none; }
+.nav-links a {
+  text-decoration: none; color: var(--dark); font-size: 15px; font-weight: 500;
+  padding: 8px 16px; border-radius: 8px; transition: all 0.2s;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--orange); background: var(--orange-light); }
+.nav-cta {
+  background: var(--orange); color: white; border: none;
+  padding: 12px 28px; border-radius: 50px;
+  font-size: 15px; font-weight: 600; cursor: pointer;
+  transition: all 0.2s; text-decoration: none; display: inline-block;
+}
+.nav-cta:hover { background: var(--orange-dark); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(249,115,22,0.3); }
+
+/* ── SECTION / LAYOUT UTILITIES ──────────────────── */
+.section { padding: 100px 80px; }
+.section-alt { background: var(--bg); }
+.section-dark { background: var(--dark); color: white; }
+.section-orange { background: linear-gradient(135deg, var(--orange), var(--orange-dark)); color: white; }
+.container { max-width: 1280px; margin: 0 auto; width: 100%; }
+
+.section-header { text-align: center; margin-bottom: 64px; }
+.section-label {
+  display: inline-block; padding: 6px 18px; border-radius: 50px;
+  font-size: 13px; font-weight: 600; letter-spacing: 0.5px; margin-bottom: 16px;
+}
+.section-label.orange { background: rgba(249,115,22,0.12); color: var(--orange); }
+.section-label.dark { background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.7); border: 1px solid rgba(255,255,255,0.15); }
+.section-label.light { background: rgba(249,115,22,0.08); color: var(--orange-dark); border: 1px solid rgba(249,115,22,0.15); }
+.section-title { font-size: 42px; font-weight: 800; line-height: 1.15; margin-bottom: 16px; }
+.section-desc { font-size: 16px; color: var(--gray); max-width: 620px; margin: 0 auto; line-height: 1.75; }
+.underline-bar { width: 48px; height: 4px; background: var(--orange); border-radius: 2px; margin: 12px auto 0; }
+.underline-bar.left { margin: 12px 0 0; }
+
+/* ── BUTTONS ──────────────────────────────────────── */
+.btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 600; font-size: 15px; border-radius: 50px; padding: 14px 28px; cursor: pointer; border: none; transition: all 0.2s; font-family: 'Inter', sans-serif; }
+.btn-primary { background: var(--orange); color: white; }
+.btn-primary:hover { background: var(--orange-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(249,115,22,0.3); }
+.btn-dark { background: var(--dark); color: white; }
+.btn-dark:hover { background: var(--dark-2); transform: translateY(-2px); }
+.btn-outline { background: transparent; color: var(--dark); border: 2px solid var(--border); }
+.btn-outline:hover { border-color: var(--orange); color: var(--orange); }
+.btn-outline-white { background: transparent; color: white; border: 2px solid rgba(255,255,255,0.4); }
+.btn-outline-white:hover { background: rgba(255,255,255,0.1); border-color: white; }
+.btn-white { background: white; color: var(--orange); }
+.btn-white:hover { background: rgba(255,255,255,0.92); transform: translateY(-2px); }
+.btn-green { background: var(--teal); color: white; border-radius: 8px; }
+.btn-green:hover { background: #0a7a70; }
+
+/* ── CARDS ────────────────────────────────────────── */
+.card { background: white; border: 1px solid var(--border); border-radius: 20px; transition: all 0.25s; }
+.card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(0,0,0,0.08); }
+.card-dark { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; transition: all 0.25s; }
+.card-dark:hover { border-color: var(--orange); transform: translateY(-4px); }
+
+/* ── SERVICE ICON ────────────────────────────────── */
+.svc-icon {
+  width: 56px; height: 56px; border-radius: 14px;
+  background: var(--orange); display: flex; align-items: center; justify-content: center;
+  font-size: 24px; flex-shrink: 0; color: white;
+}
+.svc-icon.sm { width: 44px; height: 44px; border-radius: 10px; font-size: 18px; }
+.svc-icon.teal { background: var(--teal); }
+.svc-icon.dark { background: var(--dark-2); }
+
+/* ── CHECK LIST ─────────────────────────────────── */
+.check-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.check-list li { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--gray); }
+.check-list li::before { content: '✓'; color: var(--orange); font-weight: 700; flex-shrink: 0; }
+.check-list.green li::before { color: var(--green); }
+
+/* ── STAT NUMBER ─────────────────────────────────── */
+.stat-num { font-size: 48px; font-weight: 900; color: var(--orange); line-height: 1; }
+.stat-num.dark-text { color: var(--dark); }
+.stat-label { font-size: 13px; color: var(--gray); margin-top: 4px; }
+
+/* ── HERO DARK (page heroes) ────────────────────── */
+.page-hero {
+  background: radial-gradient(ellipse at 20% 50%, #2d3748 0%, #1a202c 40%, #0f172a 100%);
+  padding: 80px 80px 100px;
+  color: white; text-align: center; position: relative; overflow: hidden;
+}
+.page-hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 75% 30%, rgba(249,115,22,0.08) 0%, transparent 60%);
+}
+.page-hero .hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15);
+  padding: 8px 18px; border-radius: 50px; font-size: 13px;
+  color: rgba(255,255,255,0.8); font-weight: 500; margin-bottom: 28px;
+}
+.page-hero h1 { font-size: 64px; font-weight: 900; line-height: 1.1; margin-bottom: 20px; }
+.page-hero p { font-size: 18px; color: rgba(255,255,255,0.7); max-width: 580px; margin: 0 auto 40px; line-height: 1.7; }
+.hero-stats-row { display: flex; align-items: center; justify-content: center; gap: 0; }
+.hero-stat-item { padding: 0 48px; text-align: center; }
+.hero-stat-item + .hero-stat-item { border-left: 1px solid rgba(255,255,255,0.15); }
+.hero-stat-item .num { font-size: 40px; font-weight: 900; color: white; }
+.hero-stat-item .lbl { font-size: 13px; color: rgba(255,255,255,0.55); margin-top: 4px; }
+
+/* ── FOOTER ──────────────────────────────────────── */
+footer {
+  background: #07111F; color: white;
+  padding: 80px 80px 32px;
+}
+.footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 56px; margin-bottom: 60px; }
+.footer-logo .script { font-family: 'Playfair Display', serif; font-size: 38px; font-style: italic; color: var(--orange); font-weight: 700; }
+.footer-logo .tagline { font-size: 9px; letter-spacing: 2.5px; color: #4a5568; text-transform: uppercase; }
+.footer-desc { font-size: 14px; color: #4a5568; line-height: 1.8; margin: 16px 0 24px; max-width: 300px; }
+.footer-socials { display: flex; gap: 10px; }
+.fsocial {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center;
+  text-decoration: none; font-size: 15px; color: #4a5568;
+  transition: all 0.2s;
+}
+.fsocial:hover { background: var(--orange); color: white; }
+.footer-col h4 { font-size: 15px; font-weight: 700; margin-bottom: 24px; color: white; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.footer-col ul li a { text-decoration: none; font-size: 14px; color: #4a5568; transition: color 0.2s; }
+.footer-col ul li a:hover { color: var(--orange); }
+.footer-contact-item { display: flex; gap: 10px; font-size: 14px; color: #4a5568; margin-bottom: 12px; align-items: flex-start; }
+.footer-contact-item .icon { color: var(--orange); flex-shrink: 0; margin-top: 1px; }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding-top: 28px; display: flex; justify-content: space-between; align-items: center;
+}
+.footer-bottom p { font-size: 13px; color: #2d3748; }
+.footer-bottom-links { display: flex; gap: 24px; }
+.footer-bottom-links a { font-size: 13px; color: #2d3748; text-decoration: none; transition: color 0.2s; }
+.footer-bottom-links a:hover { color: var(--orange); }
+
+/* ── ANIMATIONS ──────────────────────────────────── */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.fade-up { animation: fadeUp 0.6s ease both; }
+
+/* ── RESPONSIVE ──────────────────────────────────── */
+@media (max-width: 1100px) {
+  .section { padding: 80px 40px; }
+  nav { padding: 0 32px; }
+  .page-hero { padding: 60px 40px 80px; }
+  .page-hero h1 { font-size: 48px; }
+  footer { padding: 60px 40px 28px; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+}
+@media (max-width: 700px) {
+  .section { padding: 60px 20px; }
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .page-hero { padding: 48px 20px 60px; }
+  .page-hero h1 { font-size: 36px; }
+  .hero-stats-row { flex-wrap: wrap; gap: 24px; }
+  .hero-stat-item { border-left: none !important; }
+  footer { padding: 48px 20px 24px; }
+  .footer-top { grid-template-columns: 1fr; gap: 32px; }
+  .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+}
+
+</style>
+<style>
+/* ── JOURNEY-SPECIFIC ── */
+
+/* TIMELINE */
+.timeline-wrap { position: relative; padding: 40px 0; }
+.timeline-center-line {
+  position: absolute; left: 50%; top: 0; bottom: 0;
+  width: 3px; background: linear-gradient(to bottom, var(--orange), rgba(249,115,22,0.15));
+  transform: translateX(-50%);
+}
+.timeline-row {
+  display: grid; grid-template-columns: 1fr 60px 1fr;
+  gap: 0; margin-bottom: 0; align-items: flex-start;
+  min-height: 200px;
+}
+.timeline-card {
+  background: white; border: 1px solid var(--border);
+  border-radius: 20px; padding: 32px; margin: 20px 0;
+  transition: all 0.25s;
+}
+.timeline-card:hover { box-shadow: 0 16px 40px rgba(249,115,22,0.12); border-color: var(--orange); }
+.timeline-card .year-tag {
+  display: inline-block; background: var(--orange); color: white;
+  font-size: 13px; font-weight: 700; padding: 4px 14px; border-radius: 20px; margin-bottom: 14px;
+}
+.timeline-card h3 { font-size: 20px; font-weight: 800; margin-bottom: 10px; }
+.timeline-card p { font-size: 14px; color: var(--gray); line-height: 1.75; }
+.timeline-dot-col {
+  display: flex; justify-content: center; padding-top: 36px; position: relative;
+}
+.timeline-dot {
+  width: 52px; height: 52px; border-radius: 50%; background: white; border: 3px solid var(--orange);
+  display: flex; align-items: center; justify-content: center; font-size: 20px;
+  box-shadow: 0 0 0 8px rgba(249,115,22,0.1);
+  position: relative; z-index: 2; flex-shrink: 0;
+}
+.timeline-empty { }
+
+/* RIGHT-SIDE timeline entries */
+.timeline-card.right-side { margin-left: 32px; }
+.timeline-card.left-side { margin-right: 32px; }
+
+/* GSA PARTNERS */
+.partners-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.partner-airline-card {
+  background: white; border: 1px solid var(--border);
+  border-radius: 20px; padding: 36px; position: relative;
+}
+.partner-airline-card .airline-logo {
+  width: 72px; height: 72px; border-radius: 16px; border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center; font-size: 30px;
+  background: white; margin-bottom: 20px;
+}
+.partner-airline-card h3 { font-size: 24px; font-weight: 800; margin-bottom: 14px; }
+.partner-airline-card p { font-size: 14px; color: var(--gray); line-height: 1.75; margin-bottom: 24px; }
+.partner-stats-row { display: flex; gap: 16px; margin-bottom: 24px; }
+.pstat { background: var(--bg); border-radius: 12px; padding: 14px 18px; flex: 1; }
+.pstat .val { font-size: 22px; font-weight: 800; color: var(--dark); }
+.pstat .val.orange { color: var(--orange); }
+.pstat .lbl { font-size: 12px; color: var(--gray); }
+.partner-active-badge {
+  position: absolute; top: 20px; right: 20px;
+  background: var(--orange); color: white; font-size: 11px; font-weight: 700;
+  padding: 4px 12px; border-radius: 20px;
+}
+
+/* MILESTONES / ACHIEVEMENTS */
+.milestone-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.milestone-card {
+  background: white; border: 1px solid var(--border);
+  border-radius: 20px; padding: 32px; text-align: center;
+  transition: all 0.25s;
+}
+.milestone-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(0,0,0,0.08); border-color: var(--orange); }
+.milestone-icon { font-size: 36px; margin-bottom: 16px; }
+.milestone-num { font-size: 48px; font-weight: 900; color: var(--orange); line-height: 1; margin-bottom: 8px; }
+.milestone-label { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+.milestone-sub { font-size: 13px; color: var(--gray); }
+
+/* FUTURE CARD */
+.future-card {
+  background: white; border: 2px solid var(--orange); border-radius: 24px; padding: 48px;
+  text-align: center; margin-top: 40px; position: relative; overflow: hidden;
+}
+.future-card::before {
+  content: ''; position: absolute; top: -60px; right: -60px;
+  width: 200px; height: 200px; border-radius: 50%; background: rgba(249,115,22,0.05);
+}
+.future-card::after {
+  content: ''; position: absolute; bottom: -80px; left: -80px;
+  width: 240px; height: 240px; border-radius: 50%; background: rgba(249,115,22,0.04);
+}
+.future-badge {
+  display: inline-block; background: rgba(249,115,22,0.1); color: var(--orange);
+  font-size: 13px; font-weight: 700; padding: 6px 18px; border-radius: 20px;
+  margin-bottom: 16px;
+}
+.future-card h3 { font-size: 28px; font-weight: 800; margin-bottom: 16px; }
+.future-card p { font-size: 15px; color: var(--gray); line-height: 1.75; max-width: 620px; margin: 0 auto 28px; }
+
+/* STATS ROW */
+.stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 80px; }
+.srow-card { background: white; border: 1px solid var(--border); border-radius: 20px; padding: 32px; text-align: center; transition: all 0.2s; }
+.srow-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(249,115,22,0.1); border-color: var(--orange); }
+.srow-card .icon { font-size: 32px; margin-bottom: 12px; }
+.srow-card .num { font-size: 44px; font-weight: 900; color: var(--orange); }
+.srow-card .lbl { font-size: 13px; color: var(--gray); margin-top: 6px; }
+
+/* CONTACT PAGE */
+.contact-hero { }
+.contact-channels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-bottom: 60px; }
+.channel-card {
+  background: white; border: 1px solid var(--border);
+  border-radius: 20px; padding: 28px; text-align: center; transition: all 0.25s;
+  cursor: pointer;
+}
+.channel-card:hover { border-color: var(--orange); transform: translateY(-4px); box-shadow: 0 12px 32px rgba(249,115,22,0.1); }
+.channel-icon { font-size: 36px; margin-bottom: 12px; }
+.channel-card h4 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+.channel-card p { font-size: 13px; color: var(--gray); }
+
+.contact-main { display: grid; grid-template-columns: 480px 1fr; gap: 48px; }
+.contact-info h2 { font-size: 38px; font-weight: 900; margin-bottom: 16px; line-height: 1.15; }
+.contact-info p { font-size: 15px; color: var(--gray); line-height: 1.75; margin-bottom: 36px; }
+.cinfo-item { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 24px; }
+.cinfo-icon { width: 48px; height: 48px; background: var(--orange-light); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+.cinfo-title { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+.cinfo-val { font-size: 14px; color: var(--gray); line-height: 1.5; }
+.contact-socials-row { display: flex; gap: 10px; margin-top: 32px; }
+.csoc {
+  width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  text-decoration: none; font-size: 15px; color: var(--gray); transition: all 0.2s;
+}
+.csoc:hover { background: var(--orange); border-color: var(--orange); color: white; }
+
+.form-wrap { background: var(--bg); border-radius: 20px; padding: 40px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.fgroup { margin-bottom: 16px; }
+.fgroup label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+.fgroup input, .fgroup select, .fgroup textarea {
+  width: 100%; background: white; border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px 16px; font-size: 14px; color: var(--dark);
+  font-family: 'Inter', sans-serif; outline: none; transition: all 0.2s;
+}
+.fgroup input:focus, .fgroup select:focus, .fgroup textarea:focus {
+  border-color: var(--orange); box-shadow: 0 0 0 3px rgba(249,115,22,0.1);
+}
+.fgroup textarea { resize: vertical; min-height: 100px; }
+.form-submit {
+  width: 100%; background: var(--orange); color: white; border: none;
+  padding: 16px; border-radius: 12px; font-size: 15px; font-weight: 700;
+  cursor: pointer; font-family: 'Inter', sans-serif; display: flex;
+  align-items: center; justify-content: center; gap: 8px;
+  transition: background 0.2s;
+}
+.form-submit:hover { background: var(--orange-dark); }
+
+/* MAP & OFFICES */
+.office-map-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-bottom: 40px; }
+.office-map-card {
+  background: white; border: 1px solid var(--border);
+  border-radius: 16px; padding: 24px; transition: all 0.2s;
+}
+.office-map-card:hover { border-color: var(--orange); }
+.office-map-card .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; margin-bottom: 12px; }
+.badge-main { background: var(--orange); color: white; }
+.badge-reg { background: var(--orange-light); color: var(--orange); }
+.office-map-card h4 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+.office-map-card .details { display: flex; flex-direction: column; gap: 6px; }
+.office-map-card .detail-row { font-size: 13px; color: var(--gray); display: flex; gap: 8px; align-items: flex-start; }
+.detail-row .di { color: var(--orange); flex-shrink: 0; }
+.map-embed { background: var(--bg); border-radius: 20px; height: 320px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border); font-size: 80px; margin-bottom: 40px; }
+
+/* FAQ */
+.faq-list { display: flex; flex-direction: column; gap: 16px; max-width: 860px; margin: 0 auto; }
+.faq-item { background: white; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+.faq-q {
+  padding: 20px 24px; font-weight: 600; font-size: 15px; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center;
+  transition: color 0.2s;
+}
+.faq-q:hover { color: var(--orange); }
+.faq-q.open { color: var(--orange); }
+.faq-toggle { font-size: 20px; flex-shrink: 0; transition: transform 0.3s; }
+.faq-q.open .faq-toggle { transform: rotate(45deg); }
+.faq-a { padding: 0 24px; max-height: 0; overflow: hidden; font-size: 14px; color: var(--gray); line-height: 1.75; transition: all 0.3s ease; }
+.faq-a.open { padding: 0 24px 20px; max-height: 200px; }
+
+@media (max-width: 1100px) {
+  .partners-layout { grid-template-columns: 1fr; }
+  .contact-main { grid-template-columns: 1fr; }
+  .contact-channels { grid-template-columns: 1fr 1fr; }
+  .stats-row { grid-template-columns: 1fr 1fr; }
+  .office-map-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .milestone-grid { grid-template-columns: 1fr 1fr; }
+  .stats-row, .contact-channels { grid-template-columns: 1fr 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  /* Timeline mobile */
+  .timeline-center-line { left: 24px; }
+  .timeline-row { grid-template-columns: 48px 1fr; }
+  .timeline-row .timeline-empty { display: none; }
+  .timeline-row:nth-child(even) .timeline-card.left-side { display: none; }
+  .timeline-row:nth-child(even) .timeline-card.right-side { grid-column: 2; margin-left: 16px; }
+  .timeline-row:nth-child(odd) .timeline-empty { display: none; }
+  .timeline-row:nth-child(odd) .timeline-card.left-side { grid-column: 2; margin-right: 0; margin-left: 16px; }
+  .timeline-dot-col { padding-top: 24px; }
+  .timeline-dot { width: 40px; height: 40px; font-size: 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">
+    <span class="script">Mian's</span>
+    <span class="tagline">Group of Companies</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="journey.html" class="active">Our Journey</a></li>
+    <li><a href="contact.html">Contact Us</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Contact Us</a>
+</nav>
+
+<!-- HERO -->
+<section class="page-hero contact-hero">
+  <div class="hero-badge">✦ Three Decades of Growth</div>
+  <h1>Our Journey</h1>
+  <p>From humble beginnings to becoming a multi-sector conglomerate, our journey reflects dedication, innovation, and unwavering commitment to excellence.</p>
+</section>
+
+<!-- TIMELINE SECTION -->
+<section class="section">
+  <div class="section-header">
+    <span class="section-label orange">Milestones</span>
+    <h2 class="section-title">Three Decades of Growth</h2>
+    <div class="underline-bar"></div>
+  </div>
+
+  <div class="timeline-wrap">
+    <div class="timeline-center-line"></div>
+
+    <!-- 1993 -->
+    <div class="timeline-row">
+      <div class="timeline-card left-side">
+        <div class="year-tag">1993</div>
+        <h3>Foundation & Early Years</h3>
+        <p>Mian's Group of Companies was established with a vision to provide exceptional travel and tourism services. Started with a small team driven by passion and commitment to excellence.</p>
+      </div>
+      <div class="timeline-dot-col"><div class="timeline-dot">✈️</div></div>
+      <div class="timeline-empty"></div>
+    </div>
+
+    <!-- 1995 -->
+    <div class="timeline-row">
+      <div class="timeline-empty"></div>
+      <div class="timeline-dot-col"><div class="timeline-dot">🤝</div></div>
+      <div class="timeline-card right-side">
+        <div class="year-tag">1995</div>
+        <h3>First GSA Partnership</h3>
+        <p>Secured our first General Sales Agency agreement with an international airline, marking the beginning of our expansion into aviation representation and establishing our reputation in the industry.</p>
+      </div>
+    </div>
+
+    <!-- 2005 -->
+    <div class="timeline-row">
+      <div class="timeline-card left-side">
+        <div class="year-tag">2005</div>
+        <h3>Diversification Begins</h3>
+        <p>Expanded into pharmaceutical distribution and fashion retail, demonstrating our ability to succeed across different business sectors while maintaining core values of quality and service.</p>
+      </div>
+      <div class="timeline-dot-col"><div class="timeline-dot">🏢</div></div>
+      <div class="timeline-empty"></div>
+    </div>
+
+    <!-- 2010 -->
+    <div class="timeline-row">
+      <div class="timeline-empty"></div>
+      <div class="timeline-dot-col"><div class="timeline-dot">🌍</div></div>
+      <div class="timeline-card right-side">
+        <div class="year-tag">2010</div>
+        <h3>Regional Expansion</h3>
+        <p>Opened offices in major cities across Pakistan and established strategic partnerships with international brands, significantly expanding our market reach and service capabilities.</p>
+      </div>
+    </div>
+
+    <!-- 2015 -->
+    <div class="timeline-row">
+      <div class="timeline-card left-side">
+        <div class="year-tag">2015</div>
+        <h3>Salam Air Partnership</h3>
+        <p>Appointed as the official General Sales Agent for Salam Air in Pakistan, strengthening our position in aviation services and expanding connectivity options for Pakistani travelers.</p>
+      </div>
+      <div class="timeline-dot-col"><div class="timeline-dot">🛫</div></div>
+      <div class="timeline-empty"></div>
+    </div>
+
+    <!-- 2018 -->
+    <div class="timeline-row">
+      <div class="timeline-empty"></div>
+      <div class="timeline-dot-col"><div class="timeline-dot">🌱</div></div>
+      <div class="timeline-card right-side">
+        <div class="year-tag">2018</div>
+        <h3>Agriculture & Corporate Services</h3>
+        <p>Ventured into agriculture and corporate services, further diversifying our portfolio and demonstrating our commitment to contributing to Pakistan's economic development across multiple sectors.</p>
+      </div>
+    </div>
+
+    <!-- 2020 -->
+    <div class="timeline-row">
+      <div class="timeline-card left-side">
+        <div class="year-tag">2020</div>
+        <h3>Azerbaijan Airlines GSA</h3>
+        <p>Appointed as GSA for Azerbaijan Airlines, adding another prestigious international carrier to our portfolio and enhancing travel connectivity between Pakistan and Central Asia.</p>
+      </div>
+      <div class="timeline-dot-col"><div class="timeline-dot">🌐</div></div>
+      <div class="timeline-empty"></div>
+    </div>
+
+    <!-- 2024 -->
+    <div class="timeline-row">
+      <div class="timeline-empty"></div>
+      <div class="timeline-dot-col"><div class="timeline-dot">🚀</div></div>
+      <div class="timeline-card right-side">
+        <div class="year-tag">2024 & Beyond</div>
+        <h3>Continued Innovation</h3>
+        <p>Embracing digital transformation, expanding international partnerships, and continuing our commitment to excellence while exploring new opportunities in emerging markets and technologies.</p>
+      </div>
+    </div>
+
+    <!-- FUTURE CARD -->
+    <div class="future-card" style="margin-top:60px">
+      <div class="future-badge">🔮 What's Next</div>
+      <h3>The Future of Mian's Group</h3>
+      <p>We are actively exploring new sectors, digital platforms, and international markets. With a strong foundation built over three decades, the next chapter promises even greater achievements and impact.</p>
+      <a href="#contact" class="btn btn-primary">Join Our Journey</a>
+    </div>
+  </div>
+</section>
+
+<!-- GSA PARTNERS IN DEPTH -->
+<section class="section section-orange">
+  <div class="section-header">
+    <span class="section-label dark">Aviation Excellence</span>
+    <h2 class="section-title" style="color:white">Our GSA Partners</h2>
+    <div class="underline-bar"></div>
+    <p class="section-desc" style="color:rgba(255,255,255,0.75); margin-top:16px">As trusted General Sales Agents, we represent world-class airlines, providing comprehensive ticketing, marketing, and customer support services across Pakistan.</p>
+  </div>
+  <div class="partners-layout">
+    <div class="partner-airline-card" style="background:rgba(255,255,255,0.12); border-color:rgba(255,255,255,0.2)">
+      <span class="partner-active-badge">Active Partner</span>
+      <div class="airline-logo" style="background:white">◀</div>
+      <h3 style="color:white">Salam Air</h3>
+      <p style="color:rgba(255,255,255,0.75)">Oman's low-cost carrier offering affordable and comfortable travel options. We proudly serve as their official GSA in Pakistan, facilitating seamless connectivity to the Middle East and beyond.</p>
+      <div class="partner-stats-row">
+        <div class="pstat" style="background:rgba(255,255,255,0.1)"><div class="val" style="color:white">12+</div><div class="lbl" style="color:rgba(255,255,255,0.5)">Destinations</div></div>
+        <div class="pstat" style="background:rgba(255,255,255,0.1)"><div class="val orange">Daily</div><div class="lbl" style="color:rgba(255,255,255,0.5)">Flights</div></div>
+      </div>
+      <ul class="check-list" style="margin-bottom:28px">
+        <li style="color:rgba(255,255,255,0.8)">Competitive Fares & Special Offers</li>
+        <li style="color:rgba(255,255,255,0.8)">Modern Fleet & Comfortable Cabins</li>
+        <li style="color:rgba(255,255,255,0.8)">24/7 Customer Support</li>
+        <li style="color:rgba(255,255,255,0.8)">Easy Booking & Flexible Options</li>
+      </ul>
+      <a href="#contact" class="btn btn-white" style="width:100%; justify-content:center">Book Salam Air Flights →</a>
+    </div>
+    <div class="partner-airline-card" style="background:rgba(255,255,255,0.12); border-color:rgba(255,255,255,0.2)">
+      <span class="partner-active-badge">Active Partner</span>
+      <div class="airline-logo" style="background:white">✦</div>
+      <h3 style="color:white">Azerbaijan Airlines (AZAL)</h3>
+      <p style="color:rgba(255,255,255,0.75)">The flag carrier of Azerbaijan, offering premium services and extensive connectivity. As their GSA in Pakistan, we provide comprehensive ticketing and support services for all routes.</p>
+      <div class="partner-stats-row">
+        <div class="pstat" style="background:rgba(255,255,255,0.1)"><div class="val" style="color:white">40+</div><div class="lbl" style="color:rgba(255,255,255,0.5)">Destinations</div></div>
+        <div class="pstat" style="background:rgba(255,255,255,0.1)"><div class="val orange">Weekly</div><div class="lbl" style="color:rgba(255,255,255,0.5)">Flights</div></div>
+      </div>
+      <ul class="check-list" style="margin-bottom:28px">
+        <li style="color:rgba(255,255,255,0.8)">Premium Service & Comfort</li>
+        <li style="color:rgba(255,255,255,0.8)">Europe & Central Asia Connectivity</li>
+        <li style="color:rgba(255,255,255,0.8)">Business & Economy Class Options</li>
+        <li style="color:rgba(255,255,255,0.8)">Miles & More Program</li>
+      </ul>
+      <a href="#contact" class="btn btn-white" style="width:100%; justify-content:center">Book AZAL Flights →</a>
+    </div>
+  </div>
+</section>
+
+<!-- MILESTONES -->
+<section class="section section-alt">
+  <div class="section-header">
+    <span class="section-label orange">By The Numbers</span>
+    <h2 class="section-title">Journey Milestones</h2>
+    <div class="underline-bar"></div>
+  </div>
+  <div class="milestone-grid">
+    <div class="milestone-card">
+      <div class="milestone-icon">📅</div>
+      <div class="milestone-num">1993</div>
+      <div class="milestone-label">Founded</div>
+      <div class="milestone-sub">Year of establishment in Lahore, Pakistan</div>
+    </div>
+    <div class="milestone-card">
+      <div class="milestone-icon">✈️</div>
+      <div class="milestone-num">10+</div>
+      <div class="milestone-label">Airlines Represented</div>
+      <div class="milestone-sub">As authorized GSA and PSA across Pakistan</div>
+    </div>
+    <div class="milestone-card">
+      <div class="milestone-icon">😊</div>
+      <div class="milestone-num">10K+</div>
+      <div class="milestone-label">Happy Clients</div>
+      <div class="milestone-sub">Satisfied customers across all sectors</div>
+    </div>
+    <div class="milestone-card">
+      <div class="milestone-icon">🏙️</div>
+      <div class="milestone-num">6</div>
+      <div class="milestone-label">Cities</div>
+      <div class="milestone-sub">Offices across Pakistan's major cities</div>
+    </div>
+    <div class="milestone-card">
+      <div class="milestone-icon">🏢</div>
+      <div class="milestone-num">6</div>
+      <div class="milestone-label">Business Sectors</div>
+      <div class="milestone-sub">Diversified across multiple industries</div>
+    </div>
+    <div class="milestone-card">
+      <div class="milestone-icon">🌍</div>
+      <div class="milestone-num">50+</div>
+      <div class="milestone-label">Global Partners</div>
+      <div class="milestone-sub">International alliances and partnerships</div>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="srow-card"><div class="icon">🏆</div><div class="num">33+</div><div class="lbl">Years of Excellence</div></div>
+    <div class="srow-card"><div class="icon">✈️</div><div class="num">8+</div><div class="lbl">Airline Partnerships</div></div>
+    <div class="srow-card"><div class="icon">😊</div><div class="num">100%</div><div class="lbl">Client Satisfaction</div></div>
+    <div class="srow-card"><div class="icon">👥</div><div class="num">500+</div><div class="lbl">Team Members</div></div>
+  </div>
+</section>
+
+<!-- CONTACT US -->
+<section class="section" id="contact">
+  <div class="section-header">
+    <span class="section-label orange">Get In Touch</span>
+    <h2 class="section-title">Get in Touch</h2>
+    <div class="underline-bar"></div>
+    <p class="section-desc" style="margin-top:16px">We're here to assist you with any inquiries, partnerships, or support you need. Our team is ready to help.</p>
+  </div>
+
+  <!-- CHOOSE CHANNEL -->
+  <div style="text-align:center; margin-bottom:12px">
+    <span style="font-size:13px; color:var(--gray); font-weight:600; letter-spacing:1px; text-transform:uppercase">Choose Your Preferred Channel</span>
+    <p style="font-size:14px; color:var(--gray-light); margin-top:8px">Choose any of the following ways to get in touch with us</p>
+  </div>
+  <div class="contact-channels">
+    <div class="channel-card">
+      <div class="channel-icon">📞</div>
+      <h4>Call Us</h4>
+      <p>+92 42 123 4567</p>
+    </div>
+    <div class="channel-card">
+      <div class="channel-icon">✉️</div>
+      <h4>Email Us</h4>
+      <p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="aac3c4ccc5eac7c3cbc4d9cdd8c5dfda84c9c5c7">[email&#160;protected]</a></p>
+    </div>
+    <div class="channel-card">
+      <div class="channel-icon">💬</div>
+      <h4>WhatsApp</h4>
+      <p>+92 300 123 4567</p>
+    </div>
+    <div class="channel-card">
+      <div class="channel-icon">📍</div>
+      <h4>Visit Us</h4>
+      <p>6 Locations</p>
+    </div>
+  </div>
+
+  <div class="contact-main">
+    <div class="contact-info">
+      <h2>Let's Start a<br>Conversation</h2>
+      <p>We're always excited to hear from new clients, partners, and collaborators. Feel free to reach out for any reason — we respond to all inquiries within 24 hours.</p>
+      <div class="cinfo-item">
+        <div class="cinfo-icon">📍</div>
+        <div>
+          <div class="cinfo-title">Head Office</div>
+          <div class="cinfo-val">Main Plaza, I.I. Chundrigar Road<br>Business District, Karachi, Pakistan</div>
+        </div>
+      </div>
+      <div class="cinfo-item">
+        <div class="cinfo-icon">📞</div>
+        <div>
+          <div class="cinfo-title">Phone</div>
+          <div class="cinfo-val">+92 21 3456 7890<br>+92 42 3456 7890 (Lahore)</div>
+        </div>
+      </div>
+      <div class="cinfo-item">
+        <div class="cinfo-icon">✉️</div>
+        <div>
+          <div class="cinfo-title">Email</div>
+          <div class="cinfo-val"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="acc5c2cac3ecc1c5cdc2dfcbdec3d9dc82cfc3c1">[email&#160;protected]</a><br><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="fe8e9f8c8a909b8c8d96978e8dbe93979f908d998c918b8ed09d9193">[email&#160;protected]</a></div>
+        </div>
+      </div>
+      <div class="contact-socials-row">
+        <a href="#" class="csoc">𝕏</a><a href="#" class="csoc">in</a>
+        <a href="#" class="csoc">f</a><a href="#" class="csoc">📸</a><a href="#" class="csoc">▶</a>
+      </div>
+    </div>
+    <div class="form-wrap">
+      <form onsubmit="return false;">
+        <div class="form-row" style="margin-bottom:16px">
+          <div class="fgroup" style="margin-bottom:0"><label>First Name</label><input type="text" placeholder="John"></div>
+          <div class="fgroup" style="margin-bottom:0"><label>Last Name</label><input type="text" placeholder="Doe"></div>
+        </div>
+        <div class="fgroup"><label>Email Address</label><input type="email" placeholder="john@example.com"></div>
+        <div class="fgroup"><label>Phone Number</label><input type="tel" placeholder="+92 300 000 0000"></div>
+        <div class="fgroup">
+          <label>Subject</label>
+          <select><option value="">Select a topic</option><option>Travel Services</option><option>Airline Ticketing</option><option>Pharmaceutical Inquiry</option><option>Partnership</option><option>Other</option></select>
+        </div>
+        <div class="fgroup"><label>Message</label><textarea placeholder="How can we help you?"></textarea></div>
+        <button type="submit" class="form-submit">Send Message ✉️</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- OFFICE LOCATIONS MAP -->
+<section class="section section-alt">
+  <div class="section-header">
+    <span class="section-label orange">Office Locations</span>
+    <h2 class="section-title">Our Office Locations</h2>
+    <div class="underline-bar"></div>
+  </div>
+  <div class="office-map-grid">
+    <div class="office-map-card">
+      <div class="badge badge-main">Head Office</div>
+      <h4>Karachi Office</h4>
+      <div class="details">
+        <div class="detail-row"><span class="di">📍</span><span>Main Plaza, I.I. Chundrigar Road, Karachi</span></div>
+        <div class="detail-row"><span class="di">📞</span><span>+92 21 3456 7890</span></div>
+        <div class="detail-row"><span class="di">✉️</span><span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="117a706370727978517c78707f6276637e64613f727e7c">[email&#160;protected]</a></span></div>
+        <div class="detail-row"><span class="di">⏰</span><span>Mon–Sat: 9am–6pm</span></div>
+      </div>
+      <a href="#" style="color:var(--orange); font-size:13px; font-weight:600; text-decoration:none; margin-top:12px; display:inline-block">Get Directions →</a>
+    </div>
+    <div class="office-map-card">
+      <div class="badge badge-reg">Regional Office</div>
+      <h4>Lahore Office</h4>
+      <div class="details">
+        <div class="detail-row"><span class="di">📍</span><span>Liberty Market, Gulberg III, Lahore</span></div>
+        <div class="detail-row"><span class="di">📞</span><span>+92 42 3456 7890</span></div>
+        <div class="detail-row"><span class="di">✉️</span><span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="8fe3eee7e0fdeacfe2e6eee1fce8fde0faffa1ece0e2">[email&#160;protected]</a></span></div>
+        <div class="detail-row"><span class="di">⏰</span><span>Mon–Sat: 9am–6pm</span></div>
+      </div>
+      <a href="#" style="color:var(--orange); font-size:13px; font-weight:600; text-decoration:none; margin-top:12px; display:inline-block">Get Directions →</a>
+    </div>
+    <div class="office-map-card">
+      <div class="badge badge-reg">Regional Office</div>
+      <h4>Islamabad Office</h4>
+      <div class="details">
+        <div class="detail-row"><span class="di">📍</span><span>Blue Area, F-6 Markaz, Islamabad</span></div>
+        <div class="detail-row"><span class="di">📞</span><span>+92 51 3456 7890</span></div>
+        <div class="detail-row"><span class="di">✉️</span><span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="066f756a676b67646762466b6f67687561746973762865696b">[email&#160;protected]</a></span></div>
+        <div class="detail-row"><span class="di">⏰</span><span>Mon–Sat: 9am–6pm</span></div>
+      </div>
+      <a href="#" style="color:var(--orange); font-size:13px; font-weight:600; text-decoration:none; margin-top:12px; display:inline-block">Get Directions →</a>
+    </div>
+    <div class="office-map-card">
+      <div class="badge badge-reg">Regional Office</div>
+      <h4>Faisalabad Office</h4>
+      <div class="details">
+        <div class="detail-row"><span class="di">📍</span><span>D Ground, Faisalabad</span></div>
+        <div class="detail-row"><span class="di">📞</span><span>+92 41 3456 7890</span></div>
+        <div class="detail-row"><span class="di">✉️</span><span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="6204030b11030e03000306220f0b030c1105100d17124c010d0f">[email&#160;protected]</a></span></div>
+        <div class="detail-row"><span class="di">⏰</span><span>Mon–Sat: 9am–6pm</span></div>
+      </div>
+      <a href="#" style="color:var(--orange); font-size:13px; font-weight:600; text-decoration:none; margin-top:12px; display:inline-block">Get Directions →</a>
+    </div>
+  </div>
+  <div class="map-embed">🗺️</div>
+</section>
+
+<!-- FAQ -->
+<section class="section">
+  <div class="section-header">
+    <span class="section-label orange">Frequently Asked Questions</span>
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <div class="underline-bar"></div>
+    <p class="section-desc" style="margin-top:16px">Quick answers to questions we hear often</p>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFAQ(this)">What are your business hours?<span class="faq-toggle">+</span></div>
+      <div class="faq-a">Our offices are open Monday through Saturday, 9:00 AM to 6:00 PM Pakistan Standard Time. For urgent inquiries, our 24/7 WhatsApp support is available at +92 300 123 4567.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFAQ(this)">How quickly will you respond?<span class="faq-toggle">+</span></div>
+      <div class="faq-a">We aim to respond to all email and web inquiries within 24 business hours. For urgent travel bookings or flight queries, please call us directly or reach out via WhatsApp for immediate assistance.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFAQ(this)">Can companies schedule a meeting at your office?<span class="faq-toggle">+</span></div>
+      <div class="faq-a">Absolutely! We welcome corporate visits and partnership discussions. Please contact us in advance to schedule an appointment at any of our six office locations across Pakistan.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFAQ(this)">What services should I contact you for specifically?<span class="faq-toggle">+</span></div>
+      <div class="faq-a">You can contact us for all our service areas: airline ticketing (GSA/PSA), Hajj & Umrah packages, visa services, pharmaceutical distribution inquiries, fashion retail partnerships, and agricultural supply questions.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFAQ(this)">Do you offer virtual consultations?<span class="faq-toggle">+</span></div>
+      <div class="faq-a">Yes, we offer virtual consultations via Zoom and Google Meet for clients who cannot visit in person. Please mention your preference when scheduling your appointment.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo"><div class="script">Mian's</div><div class="tagline">Group of Companies</div></div>
+      <p class="footer-desc">Trusted worldwide since 1991. From travel to pharmaceuticals, fashion to agriculture — your trusted partner across every industry.</p>
+      <div class="footer-socials">
+        <a href="#" class="fsocial">𝕏</a><a href="#" class="fsocial">in</a>
+        <a href="#" class="fsocial">f</a><a href="#" class="fsocial">📸</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="services.html#gsa">Travel & Aviation</a></li>
+        <li><a href="services.html#pharma">Pharmaceuticals</a></li>
+        <li><a href="services.html#fashion">Fashion & Retail</a></li>
+        <li><a href="services.html#agriculture">Agriculture</a></li>
+        <li><a href="services.html#corporate">Corporate Solutions</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="journey.html">Our Journey</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <div class="footer-contact-item"><span class="icon">📍</span><span>Karachi & Lahore, Pakistan</span></div>
+      <div class="footer-contact-item"><span class="icon">📞</span><span>+92 42 123 4567</span></div>
+      <div class="footer-contact-item"><span class="icon">✉️</span><span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="6d04030b022d00040c031e0a1f02181d430e0200">[email&#160;protected]</a></span></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Mian's Group of Companies. All rights reserved.</p>
+    <div class="
