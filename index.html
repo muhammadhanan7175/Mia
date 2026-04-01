@@ -1370,6 +1370,553 @@
       font-weight: 600;
     }
 
+    /* ─── VISION & MISSION ───────────────────────────── */
+    .vm-section {
+      text-align: center;
+    }
+
+    .vm-header {
+      margin-bottom: 56px;
+    }
+
+    .vm-label {
+      display: inline-block;
+      background: var(--orange);
+      color: white;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 24px;
+    }
+
+    .vm-title {
+      font-size: 48px;
+      font-weight: 900;
+      color: var(--dark);
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .vm-title-highlight {
+      position: relative;
+      display: inline-block;
+      z-index: 1;
+    }
+
+    .vm-title-highlight::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 8px;
+      width: 100%;
+      height: 4px;
+      background: rgba(249, 115, 22, 0.3);
+      z-index: -1;
+    }
+
+    .vm-desc {
+      font-size: 15px;
+      color: var(--gray);
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .vm-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .vm-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 48px;
+      text-align: left;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.03);
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .vm-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      z-index: -1;
+      filter: blur(80px);
+      opacity: 0.6;
+    }
+
+    .vision-card::before {
+      background: #fed7aa;
+      /* Light orange */
+      transform: translate(30%, -30%);
+    }
+
+    .mission-card::before {
+      background: #e2e8f0;
+      /* Light Slate/Gray */
+      transform: translate(30%, -30%);
+    }
+
+    .vm-icon-box {
+      width: 52px;
+      height: 52px;
+      background: white;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 32px;
+      color: var(--orange);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .vm-card h3 {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 16px;
+    }
+
+    .vm-line {
+      width: 40px;
+      height: 2px;
+      background: var(--orange);
+      margin-bottom: 24px;
+    }
+
+    .vm-card p {
+      font-size: 14px;
+      color: var(--gray);
+      line-height: 1.7;
+    }
+
+    @media (max-width: 900px) {
+      .vm-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .vm-title {
+        font-size: 36px;
+      }
+    }
+
+    /* ─── GSA PARTNERS ───────────────────────────────── */
+    .gsa-section {
+      padding-top: 20px;
+    }
+
+    .gsa-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .gsa-label {
+      display: inline-block;
+      color: var(--orange);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+
+    .gsa-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 44px;
+      font-weight: 700;
+      color: var(--dark);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .gsa-line {
+      width: 60px;
+      height: 3px;
+      background: var(--orange);
+      margin: 16px auto 0;
+    }
+
+    .gsa-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .gsa-card {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border);
+    }
+
+    .gsa-card-img {
+      height: 280px;
+      background: #e2e8f0;
+      position: relative;
+    }
+
+    .gsa-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gsa-card-body {
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .gsa-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .gsa-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .gsa-card-badge {
+      background: #FFF7ED;
+      color: var(--orange);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .gsa-card-desc {
+      font-size: 14px;
+      color: var(--gray);
+      line-height: 1.6;
+      margin-bottom: 32px;
+      min-height: 70px;
+    }
+
+    .gsa-stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .gsa-stat-box {
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gsa-stat-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gray);
+      font-size: 11px;
+      margin-bottom: 8px;
+    }
+
+    .gsa-stat-head svg {
+      color: #3b82f6;
+    }
+
+    .gsa-stat-val {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--dark);
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .gsa-stat-val span {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--gray);
+    }
+
+    .gsa-ops-title {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--dark);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+    }
+
+    .gsa-ops-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 32px;
+    }
+
+    .gsa-op-pill {
+      background: #f1f5f9;
+      color: var(--dark-3);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 50px;
+    }
+
+    .gsa-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: #0f172a;
+      color: white;
+      padding: 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s;
+      margin-top: auto;
+    }
+
+    .gsa-btn:hover {
+      background: #1e293b;
+    }
+
+    @media (max-width: 900px) {
+      .gsa-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ─── GSA PARTNERS ───────────────────────────────── */
+    .gsa-section {
+      padding-top: 20px;
+    }
+
+    .gsa-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .gsa-label {
+      display: inline-block;
+      color: var(--orange);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+
+    .gsa-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 44px;
+      font-weight: 700;
+      color: var(--dark);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .gsa-line {
+      width: 60px;
+      height: 3px;
+      background: var(--orange);
+      margin: 16px auto 0;
+    }
+
+    .gsa-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .gsa-card {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border);
+    }
+
+    .gsa-card-img {
+      height: 280px;
+      background: #e2e8f0;
+      position: relative;
+    }
+
+    .gsa-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gsa-card-body {
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .gsa-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .gsa-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .gsa-card-badge {
+      background: #FFF7ED;
+      color: var(--orange);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .gsa-card-desc {
+      font-size: 14px;
+      color: var(--gray);
+      line-height: 1.6;
+      margin-bottom: 32px;
+      min-height: 70px;
+    }
+
+    .gsa-stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .gsa-stat-box {
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gsa-stat-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gray);
+      font-size: 11px;
+      margin-bottom: 8px;
+    }
+
+    .gsa-stat-head svg {
+      color: #3b82f6;
+    }
+
+    .gsa-stat-val {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--dark);
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .gsa-stat-val span {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--gray);
+    }
+
+    .gsa-ops-title {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--dark);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+    }
+
+    .gsa-ops-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 32px;
+    }
+
+    .gsa-op-pill {
+      background: #f1f5f9;
+      color: var(--dark-3);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 50px;
+    }
+
+    .gsa-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: #0f172a;
+      color: white;
+      padding: 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s;
+      margin-top: auto;
+    }
+
+    .gsa-btn:hover {
+      background: #1e293b;
+    }
+
+    @media (max-width: 900px) {
+      .gsa-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     /* ─── NEWS & UPDATES ────────────────────────ــــ */
     .news-header-wrap {
       display: flex;
@@ -2515,6 +3062,163 @@
     </div>
   </section>
 
+  <!-- VISION & MISSION -->
+  <section class="section">
+    <div class="vm-section">
+      <div class="vm-header">
+        <span class="vm-label">OUR CORE IDENTITY</span>
+        <h2 class="vm-title">Guiding Principles for a<br><span class="vm-title-highlight">Connected Future</span></h2>
+        <p class="vm-desc">Rooted in 30 years of excellence, we are shaping the future of multi-sector<br>integration
+          across Pakistan and beyond.</p>
+      </div>
+
+      <div class="vm-grid">
+        <!-- Vision -->
+        <div class="vm-card vision-card">
+          <div class="vm-icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+              </path>
+            </svg>
+          </div>
+          <h3>Our Vision</h3>
+          <div class="vm-line"></div>
+          <p>To be the most trusted multi-sector conglomerate in Pakistan, recognized globally for bridging industries
+            from aviation and healthcare to agriculture and retail through innovation, integrity, and an unwavering
+            commitment to enriching the lives of the communities we serve.</p>
+        </div>
+
+        <!-- Mission -->
+        <div class="vm-card mission-card">
+          <div class="vm-icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+            </svg>
+          </div>
+          <h3>Our Mission</h3>
+          <div class="vm-line"></div>
+          <p>Our mission is to connect people, businesses, and opportunities by providing integrated, world-class
+            solutions across travel, aviation, agriculture, pharmaceutical, and retail—driven by innovation, guided by
+            integrity, and built on over 30 years of trusted excellence.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GSA PARTNERS -->
+  <section class="section section-alt">
+    <div class="gsa-section">
+      <div class="gsa-header">
+        <span class="gsa-label">AVIATION SPOTLIGHT</span>
+        <h2 class="gsa-title">Our GSA Partners</h2>
+        <div class="gsa-line"></div>
+      </div>
+
+      <div class="gsa-grid">
+        <!-- Card 1 -->
+        <div class="gsa-card">
+          <div class="gsa-card-img">
+            <img src="images/airline1.png" alt="Azerbaijan Airlines"
+              onerror="this.src=''; this.style.backgroundColor='#e2e8f0';">
+          </div>
+          <div class="gsa-card-body">
+            <div class="gsa-card-top">
+              <h3 class="gsa-card-title">Azerbaijan Airlines</h3>
+              <span class="gsa-card-badge">⭐ Skytrax Rated</span>
+            </div>
+            <p class="gsa-card-desc">A major air carrier and a leader in the aviation community of the CIS countries.
+              Recognized globally for the quality of passenger service, confirmed by high international rankings.</p>
+
+            <div class="gsa-stats-row">
+              <div class="gsa-stat-box">
+                <div class="gsa-stat-head">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg> Global Network
+                </div>
+                <div class="gsa-stat-val">60+ <span>Destinations</span></div>
+              </div>
+              <div class="gsa-stat-box">
+                <div class="gsa-stat-head">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                      d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-.5-.5-2.5 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.2-1.1.6L3 8l6 3-4 4-2.5-.5L1 16l4 2 2 4 .5-1.5-.5-2.5 4-4 3 6c.4.2.8-.2.7-.6L19 17">
+                    </path>
+                  </svg> Fleet
+                </div>
+                <div class="gsa-stat-val">Modern <span>Expanding</span></div>
+              </div>
+            </div>
+
+            <div class="gsa-ops-title">PAKISTAN OPERATIONS</div>
+            <div class="gsa-ops-pills">
+              <span class="gsa-op-pill">Lahore (LHE)</span>
+              <span class="gsa-op-pill">Islamabad (ISB)</span>
+              <span class="gsa-op-pill">Karachi (KHI)</span>
+            </div>
+
+            <a href="#" class="gsa-btn">View Flight Schedules &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="gsa-card">
+          <div class="gsa-card-img">
+            <img src="images/airline2.png" alt="SalamAir" onerror="this.src=''; this.style.backgroundColor='#e2e8f0';">
+          </div>
+          <div class="gsa-card-body">
+            <div class="gsa-card-top">
+              <h3 class="gsa-card-title">SalamAir</h3>
+              <span class="gsa-card-badge">🚀 Vision 2040</span>
+            </div>
+            <p class="gsa-card-desc">Redefining the budget carrier sector by opening the skies for more people.
+              Epitomizing Omani hospitality ("Salam") while allowing travelers to customize their journey without
+              compromising quality.</p>
+
+            <div class="gsa-stats-row">
+              <div class="gsa-stat-box">
+                <div class="gsa-stat-head">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg> Global Network
+                </div>
+                <div class="gsa-stat-val">42 <span>Destinations</span></div>
+              </div>
+              <div class="gsa-stat-box">
+                <div class="gsa-stat-head">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                    <line x1="7" y1="7" x2="7.01" y2="7"></line>
+                  </svg> Sector
+                </div>
+                <div class="gsa-stat-val">LCC <span>Premium</span></div>
+              </div>
+            </div>
+
+            <div class="gsa-ops-title">PAKISTAN OPERATIONS</div>
+            <div class="gsa-ops-pills">
+              <span class="gsa-op-pill">ISB</span>
+              <span class="gsa-op-pill">LHE</span>
+              <span class="gsa-op-pill">KHI</span>
+              <span class="gsa-op-pill">SKT</span>
+              <span class="gsa-op-pill">MUX</span>
+              <span class="gsa-op-pill">PEW</span>
+            </div>
+
+            <a href="#" class="gsa-btn">View Flight Schedules &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- TIMELINE -->
   <section class="section section-alt" id="journey">
     <div class="section-header">
@@ -2535,8 +3239,56 @@
             </div>
           </div>
           <h3>The Beginning</h3>
-          <p>Mian's Travels was established with a vision to provide exceptional travel services to the people of
-            Pakistan.</p>
+          <p>Mian’s Travels was established with a clear mission: to provide exceptional travel services to the people
+            of Pakistan.
+          </p>
+        </div>
+        <div class="timeline-spacer"></div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-card">
+          <div class="card-top">
+            <div class="timeline-year">1993</div>
+            <div class="card-icon">
+              <img src="images/icon21.png" alt="icon" style="max-width: 40px; max-height: 40px; object-fit: contain;">
+            </div>
+          </div>
+          <h3>Entry into Aviation Sales</h3>
+          <p>A major milestone was achieved as we became the Passenger Sales Agent (PSA) for prominent carriers
+            including PIA, Bhoja Air, Aero Asia, and Shaheen Air. This marked our formal entry into airline reservations
+            and passenger services.
+          </p>
+        </div>
+        <div class="timeline-spacer"></div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-card">
+          <div class="card-top">
+            <div class="timeline-year">1995</div>
+            <div class="card-icon">
+              <img src="images/icon21.png" alt="icon" style="max-width: 40px; max-height: 40px; object-fit: contain;">
+            </div>
+          </div>
+          <h3>Agricultural Diversification</h3>
+          <p>We expanded into the agricultural sector, focusing on sustainable farming, innovative produce sourcing, and
+            empowering local farmers with technical support and high-quality inputs.</p>
+        </div>
+        <div class="timeline-spacer"></div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-card">
+          <div class="card-top">
+            <div class="timeline-year">2000</div>
+            <div class="card-icon">
+              <img src="images/icon21.png" alt="icon" style="max-width: 40px; max-height: 40px; object-fit: contain;">
+            </div>
+          </div>
+          <h3>Nationwide Growth</h3>
+          <p>The Group underwent a strategic expansion, establishing a presence in major cities across Pakistan to
+            ensure seamless customer support and closer collaboration with travel trade partners.</p>
         </div>
         <div class="timeline-spacer"></div>
       </div>
@@ -2546,11 +3298,13 @@
           <div class="card-top">
             <div class="timeline-year">2011</div>
             <div class="card-icon">
-              <img src="images/icon17.png" alt="icon" style="max-width: 40px; max-height: 40px; object-fit: contain;">
+              <img src="images/icon21.png" alt="icon" style="max-width: 40px; max-height: 40px; object-fit: contain;">
             </div>
           </div>
-          <h3>Rack Airways GSA</h3>
-          <p>Became authorized GSA/PSA for multiple international airlines, expanding our reach and capabilities.</p>
+          <h3>RAK Airways GSA</h3>
+          <p>We successfully secured General Sales Agent (GSA) rights in Pakistan for RAK Airways, an Emirati airline,
+            demonstrating our growing operational capability in international aviation.
+          </p>
         </div>
         <div class="timeline-spacer"></div>
       </div>
@@ -2560,12 +3314,29 @@
           <div class="card-top">
             <div class="timeline-year">2019</div>
             <div class="card-icon">
-              <img src="images/icon18.png" alt="icon" style="max-width: 40px; max-height: 40px; object-fit: contain;">
+              <img src="images/icon21.png" alt="icon" style="max-width: 40px; max-height: 40px; object-fit: contain;">
             </div>
           </div>
-          <h3>Salam Air GSA</h3>
-          <p>Expanded operations across Pakistan with multiple branches, serving thousands of clients annually with
-            premium travel and visa services.</p>
+          <h3>SalamAir Partnership</h3>
+          <p>In a significant commercial success, we were appointed the GSA in Pakistan for Oman’s SalamAir. By
+            recruiting top talent and launching extensive marketing campaigns, we strengthened bilateral ties and our
+            regional reputation.</p>
+        </div>
+        <div class="timeline-spacer"></div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-card">
+          <div class="card-top">
+            <div class="timeline-year">2022</div>
+            <div class="card-icon">
+              <img src="images/icon21.png" alt="icon" style="max-width: 40px; max-height: 40px; object-fit: contain;">
+            </div>
+          </div>
+          <h3>Launch of Pharmaceutical Division</h3>
+          <p>Expanding our reach into healthcare, we established a dedicated pharmaceutical distribution arm. As a
+            licensed distributor, we utilize a robust logistics network and advanced storage to ensure the nationwide
+            delivery of essential medicines.</p>
         </div>
         <div class="timeline-spacer"></div>
       </div>
@@ -2575,12 +3346,13 @@
           <div class="card-top">
             <div class="timeline-year">2023</div>
             <div class="card-icon">
-              <img src="images/icon19.png" alt="icon" style="max-width: 40px; max-height: 40px; object-fit: contain;">
+              <img src="images/icon21.png" alt="icon" style="max-width: 40px; max-height: 40px; object-fit: contain;">
             </div>
           </div>
-          <h3>Azerbaijan Airlines GSA</h3>
-          <p>Launched new business verticals including pharmaceuticals and fashion — transforming from a travel agency
-            into a full-fledged group of companies.</p>
+          <h3>Azerbaijan Airlines (AZAL) GSA</h3>
+          <p>Mian’s Group became the GSA in Pakistan for Azerbaijan Airlines in Pakistan. This partnership has expanded
+            our strategic engagement at both the commercial and governmental levels within the Republic of Azerbaijan.
+          </p>
         </div>
         <div class="timeline-spacer"></div>
       </div>
@@ -2590,12 +3362,13 @@
           <div class="card-top">
             <div class="timeline-year">2024</div>
             <div class="card-icon">
-              <img src="images/icon20.png" alt="icon" style="max-width: 40px; max-height: 40px; object-fit: contain;">
+              <img src="images/icon21.png" alt="icon" style="max-width: 40px; max-height: 40px; object-fit: contain;">
             </div>
           </div>
-          <h3>Booknbook.pk B2B WEB portal Launch</h3>
-          <p>Embraced digital platforms and IT solutions to modernize operations, improve customer experience, and scale
-            services across all verticals.</p>
+          <h3>Digital Innovation: BooknBook.pk</h3>
+          <p>Drawing on decades of industry expertise, we launched BooknBook.pk, a dedicated B2B digital platform
+            designed to streamline airline bookings and empower travel agents across Pakistan.
+          </p>
         </div>
         <div class="timeline-spacer"></div>
       </div>
@@ -2608,9 +3381,28 @@
               <img src="images/icon21.png" alt="icon" style="max-width: 40px; max-height: 40px; object-fit: contain;">
             </div>
           </div>
-          <h3>Aaira Textile</h3>
-          <p>Entering new sectors including agriculture, food &amp; beverage, and real estate while strengthening our
-            position as Pakistan's most trusted business group.</p>
+          <h3>Entry into Textiles</h3>
+          <p>With a vision to redefine women’s fashionwear, we established AAIRA Textile Private Limited. We invested in
+            a state-of-the-art manufacturing facility to create a brand that stands apart from conventional market
+            offerings.
+          </p>
+        </div>
+        <div class="timeline-spacer"></div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-card">
+          <div class="card-top">
+            <div class="timeline-year">2026</div>
+            <div class="card-icon">
+              <img src="images/icon21.png" alt="icon" style="max-width: 40px; max-height: 40px; object-fit: contain;">
+            </div>
+          </div>
+          <h3>Launch of FARAH</h3>
+          <p>We are proud to formally launch FARAH. Currently available through our e-commerce portal and leading
+            marketplaces, we are now expanding into brick-and-mortar retail stores to enhance brand visibility and
+            customer accessibility.
+          </p>
         </div>
         <div class="timeline-spacer"></div>
       </div>
