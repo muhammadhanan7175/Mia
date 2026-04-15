@@ -1307,31 +1307,32 @@
       <!-- RIGHT: Form -->
       <div class="form-card">
         <form onsubmit="handleSubmit(event)">
+          <input type="hidden" name="access_key" value="a65ba4e7-8b33-406c-bbcc-1173ccf3aefe">
           <div class="form-row">
             <div class="form-group">
               <label>First Name <span>*</span></label>
-              <input type="text" placeholder="John" required>
+              <input type="text" name="first_name" placeholder="John" required>
             </div>
             <div class="form-group">
               <label>Last Name <span>*</span></label>
-              <input type="text" placeholder="Doe" required>
+              <input type="text" name="last_name" placeholder="Doe" required>
             </div>
           </div>
           <div class="form-group">
             <label>Email Address <span>*</span></label>
-            <input type="email" placeholder="john.doe@example.com" required>
+            <input type="email" name="email" placeholder="john.doe@example.com" required>
           </div>
           <div class="form-group">
             <label>Phone Number</label>
-            <input type="tel" placeholder="+92 300 1234567">
+            <input type="tel" name="phone" placeholder="+92 300 1234567">
           </div>
           <div class="form-group">
             <label>Subject <span>*</span></label>
-            <input type="text" placeholder="General Inquiry" value="General Inquiry" required>
+            <input type="text" name="subject" placeholder="General Inquiry" value="General Inquiry" required>
           </div>
           <div class="form-group">
             <label>Your Message <span>*</span></label>
-            <textarea placeholder="Tell us how we can help you..." required></textarea>
+            <textarea name="message" placeholder="Tell us how we can help you..." required></textarea>
           </div>
           <div class="checkbox-row">
             <input type="checkbox" id="privacy" required>
@@ -1828,14 +1829,47 @@
     // Form submission
     function handleSubmit(e) {
       e.preventDefault();
-      const btn = e.target.querySelector('.form-submit');
-      btn.textContent = '✓ Message Sent!';
-      btn.style.background = '#10B981';
-      setTimeout(() => {
-        btn.innerHTML = 'Send Message <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>';
-        btn.style.background = '';
-        e.target.reset();
-      }, 3000);
+      const form = e.target;
+      const btn = form.querySelector('.form-submit');
+      const originalBtnHtml = btn.innerHTML;
+      
+      btn.textContent = 'Sending...';
+      
+      const formData = new FormData(form);
+      const object = Object.fromEntries(formData);
+      const json = JSON.stringify(object);
+
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: json
+      })
+      .then(async (response) => {
+        let json = await response.json();
+        if (response.status == 200) {
+          btn.textContent = '✓ Message Sent!';
+          btn.style.background = '#10B981';
+        } else {
+          console.log(response);
+          btn.textContent = '❌ Failed to Send';
+          btn.style.background = '#EF4444';
+        }
+      })
+      .catch(error => {
+        console.log(error);
+        btn.textContent = '❌ Error';
+        btn.style.background = '#EF4444';
+      })
+      .then(function() {
+        setTimeout(() => {
+          btn.innerHTML = originalBtnHtml;
+          btn.style.background = '';
+          form.reset();
+        }, 3000);
+      });
     }
 
     // Scroll reveal

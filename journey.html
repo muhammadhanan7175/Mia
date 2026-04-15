@@ -727,18 +727,19 @@ footer {
       </div>
     </div>
     <div class="form-wrap">
-      <form onsubmit="return false;">
+      <form onsubmit="handleSubmit(event)">
+        <input type="hidden" name="access_key" value="a65ba4e7-8b33-406c-bbcc-1173ccf3aefe">
         <div class="form-row" style="margin-bottom:16px">
-          <div class="fgroup" style="margin-bottom:0"><label>First Name</label><input type="text" placeholder="John"></div>
-          <div class="fgroup" style="margin-bottom:0"><label>Last Name</label><input type="text" placeholder="Doe"></div>
+          <div class="fgroup" style="margin-bottom:0"><label>First Name</label><input type="text" name="first_name" placeholder="John" required></div>
+          <div class="fgroup" style="margin-bottom:0"><label>Last Name</label><input type="text" name="last_name" placeholder="Doe" required></div>
         </div>
-        <div class="fgroup"><label>Email Address</label><input type="email" placeholder="john@example.com"></div>
-        <div class="fgroup"><label>Phone Number</label><input type="tel" placeholder="+92 300 000 0000"></div>
+        <div class="fgroup"><label>Email Address</label><input type="email" name="email" placeholder="john@example.com" required></div>
+        <div class="fgroup"><label>Phone Number</label><input type="tel" name="phone" placeholder="+92 300 000 0000"></div>
         <div class="fgroup">
           <label>Subject</label>
-          <select><option value="">Select a topic</option><option>Travel Services</option><option>Airline Ticketing</option><option>Pharmaceutical Inquiry</option><option>Partnership</option><option>Other</option></select>
+          <select name="subject"><option value="">Select a topic</option><option>Travel Services</option><option>Airline Ticketing</option><option>Pharmaceutical Inquiry</option><option>Partnership</option><option>Other</option></select>
         </div>
-        <div class="fgroup"><label>Message</label><textarea placeholder="How can we help you?"></textarea></div>
+        <div class="fgroup"><label>Message</label><textarea name="message" placeholder="How can we help you?" required></textarea></div>
         <button type="submit" class="form-submit">Send Message ✉️</button>
       </form>
     </div>
@@ -872,4 +873,72 @@ footer {
   </div>
   <div class="footer-bottom">
     <p>© 2026 Mian's Group of Companies. All rights reserved.</p>
-    <div class="
+    <div class="footer-bottom-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Sitemap</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleFAQ(btn) {
+    const answer = btn.nextElementSibling;
+    const isOpen = btn.classList.contains('open');
+    document.querySelectorAll('.faq-q').forEach(q => {
+      q.classList.remove('open');
+      q.nextElementSibling.classList.remove('open');
+    });
+    if (!isOpen) {
+      btn.classList.add('open');
+      answer.classList.add('open');
+    }
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const form = e.target;
+    const btn = form.querySelector('.form-submit');
+    const originalBtnHtml = btn.innerHTML;
+    
+    btn.textContent = 'Sending...';
+    
+    const formData = new FormData(form);
+    const object = Object.fromEntries(formData);
+    const json = JSON.stringify(object);
+
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: json
+    })
+    .then(async (response) => {
+      let json = await response.json();
+      if (response.status == 200) {
+        btn.textContent = '✓ Message Sent!';
+        btn.style.background = '#10B981';
+      } else {
+        console.log(response);
+        btn.textContent = '❌ Failed to Send';
+        btn.style.background = '#EF4444';
+      }
+    })
+    .catch(error => {
+      console.log(error);
+      btn.textContent = '❌ Error';
+      btn.style.background = '#EF4444';
+    })
+    .then(function() {
+      setTimeout(() => {
+        btn.innerHTML = originalBtnHtml;
+        btn.style.background = '';
+        form.reset();
+      }, 3000);
+    });
+  }
+</script>
+</body>
+</html>
