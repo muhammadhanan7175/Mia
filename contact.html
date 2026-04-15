@@ -1764,8 +1764,15 @@
         <p class="footer-desc">Trusted worldwide since 1991. From travel to pharmaceuticals, fashion to agriculture —
           your trusted partner across every industry.</p>
         <div class="footer-socials">
-          <a href="#" class="fsocial">𝕏</a><a href="#" class="fsocial">in</a>
-          <a href="#" class="fsocial">f</a><a href="#" class="fsocial">📸</a>
+          <a href="https://www.facebook.com/miantravel/" target="_blank" class="fsocial"><img src="images/social1.png"
+              alt="fb" style="max-width: 32px; max-height: 32px; object-fit: contain;"></a><a
+            href="https://x.com/MiansGroupPK" target="_blank" class="fsocial"><img src="images/social2.png" alt="x"
+              style="max-width: 32px; max-height: 32px; object-fit: contain;"></a>
+          <a href="https://www.instagram.com/miantravels/" target="_blank" class="fsocial"><img src="images/social3.png"
+              alt="insta" style="max-width: 32px; max-height: 32px; object-fit: contain;"></a><a
+            href="https://www.linkedin.com/company/mian-s-groups-of-companies/posts/?feedView=all" target="_blank"
+            class="fsocial"><img src="images/social4.png" alt="linkedin"
+              style="max-width: 32px; max-height: 32px; object-fit: contain;"></a>
         </div>
       </div>
       <div class="footer-col">
@@ -1832,9 +1839,9 @@
       const form = e.target;
       const btn = form.querySelector('.form-submit');
       const originalBtnHtml = btn.innerHTML;
-      
+
       btn.textContent = 'Sending...';
-      
+
       const formData = new FormData(form);
       const object = Object.fromEntries(formData);
       const json = JSON.stringify(object);
@@ -1847,29 +1854,29 @@
         },
         body: json
       })
-      .then(async (response) => {
-        let json = await response.json();
-        if (response.status == 200) {
-          btn.textContent = '✓ Message Sent!';
-          btn.style.background = '#10B981';
-        } else {
-          console.log(response);
-          btn.textContent = '❌ Failed to Send';
+        .then(async (response) => {
+          let json = await response.json();
+          if (response.status == 200) {
+            btn.textContent = '✓ Message Sent!';
+            btn.style.background = '#10B981';
+          } else {
+            console.log(response);
+            btn.textContent = '❌ Failed to Send';
+            btn.style.background = '#EF4444';
+          }
+        })
+        .catch(error => {
+          console.log(error);
+          btn.textContent = '❌ Error';
           btn.style.background = '#EF4444';
-        }
-      })
-      .catch(error => {
-        console.log(error);
-        btn.textContent = '❌ Error';
-        btn.style.background = '#EF4444';
-      })
-      .then(function() {
-        setTimeout(() => {
-          btn.innerHTML = originalBtnHtml;
-          btn.style.background = '';
-          form.reset();
-        }, 3000);
-      });
+        })
+        .then(function () {
+          setTimeout(() => {
+            btn.innerHTML = originalBtnHtml;
+            btn.style.background = '';
+            form.reset();
+          }, 3000);
+        });
     }
 
     // Scroll reveal
