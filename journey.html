@@ -414,13 +414,10 @@ footer {
   .form-row { grid-template-columns: 1fr; }
   /* Timeline mobile */
   .timeline-center-line { left: 24px; }
-  .timeline-row { grid-template-columns: 48px 1fr; }
+  .timeline-row { display: flex; flex-direction: column; position: relative; margin-bottom: 24px; }
   .timeline-row .timeline-empty { display: none; }
-  .timeline-row:nth-child(even) .timeline-card.left-side { display: none; }
-  .timeline-row:nth-child(even) .timeline-card.right-side { grid-column: 2; margin-left: 16px; }
-  .timeline-row:nth-child(odd) .timeline-empty { display: none; }
-  .timeline-row:nth-child(odd) .timeline-card.left-side { grid-column: 2; margin-right: 0; margin-left: 16px; }
-  .timeline-dot-col { padding-top: 24px; }
+  .timeline-dot-col { position: absolute; left: 0; top: 0; width: 48px; padding-top: 24px; }
+  .timeline-row .timeline-card { margin-left: 64px !important; margin-right: 0 !important; width: calc(100% - 64px); }
   .timeline-dot { width: 40px; height: 40px; font-size: 16px; }
 }
 </style>

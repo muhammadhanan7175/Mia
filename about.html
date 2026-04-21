@@ -1802,6 +1802,54 @@
 
     @media (max-width: 700px) {
 
+      .timeline-container {
+        padding: 40px 0;
+      }
+
+      .timeline-line {
+        left: 24px;
+        transform: none;
+      }
+
+      .timeline-item {
+        width: 100%;
+        padding-left: 64px;
+        padding-right: 0;
+      }
+
+      .timeline-item.left,
+      .timeline-item.right {
+        left: 0;
+        text-align: left;
+      }
+
+      .timeline-item::after {
+        left: 16px !important;
+        right: auto !important;
+      }
+
+      .timeline-item.left .timeline-year,
+      .timeline-item.right .timeline-year {
+        text-align: left;
+      }
+
+      .timeline-item.left .timeline-content ul li {
+        flex-direction: row;
+        text-align: left;
+      }
+
+      .timeline-item.left .timeline-content ul li::after {
+        display: none;
+      }
+
+      .timeline-item.left .timeline-content ul li::before {
+        content: '✓';
+        color: var(--green);
+        font-weight: 800;
+        display: inline-block;
+        margin-right: 8px;
+      }
+
       .bod-grid,
       .sectors-grid,
       .awards-grid,

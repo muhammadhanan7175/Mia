@@ -2778,16 +2778,34 @@
 
       .timeline-item {
         flex-direction: column !important;
+        position: relative;
+        padding-left: 64px;
+      }
+
+      .timeline-card,
+      .timeline-spacer {
+        flex: 1 1 100%;
+        max-width: 100%;
+      }
+
+      .timeline-spacer {
+        display: none;
+      }
+
+      .timeline-item:nth-child(odd) .timeline-card,
+      .timeline-item:nth-child(even) .timeline-card {
+        align-items: flex-start;
+        text-align: left;
+      }
+
+      .timeline-item:nth-child(odd) .card-top,
+      .timeline-item:nth-child(even) .card-top {
+        flex-direction: row;
       }
 
       .timeline-dot {
         position: absolute;
         left: 0;
-      }
-
-      .timeline-item {
-        position: relative;
-        padding-left: 64px;
       }
 
       .board-section {
