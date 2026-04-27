@@ -2707,6 +2707,22 @@
         display: none;
       }
 
+      .nav-links.open {
+        display: flex;
+        position: absolute;
+        top: 80px;
+        left: 0;
+        right: 0;
+        background: white;
+        flex-direction: column;
+        padding: 24px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+        border-top: 1px solid var(--border);
+        align-items: center;
+        gap: 20px;
+      }
+
       .hamburger {
         display: flex;
       }
@@ -2723,6 +2739,10 @@
 
       .hero {
         padding: 48px 20px;
+      }
+
+      .hero-right {
+        display: none;
       }
 
       .hero-floating-card {
@@ -2840,7 +2860,8 @@
       <li><a href="contact.html">Contact Us</a></li>
     </ul>
     <a href="#contact" class="nav-cta">Contact Us</a>
-    <div class="hamburger" onclick="this.classList.toggle('open')">
+    <div class="hamburger"
+      onclick="document.querySelector('.nav-links').classList.toggle('open'); this.classList.toggle('open')">
       <span></span><span></span><span></span>
     </div>
   </nav>
@@ -3468,7 +3489,7 @@
         <img src="images/qatar-airways-Logo.png" alt="Qatar Airways logo">
       </div>
       <div class="partner-logo">
-        <img src="images/etihad-airways-logo.png" alt="Etihad Airways logo">
+        <img src="images/newlogo1.png" alt="Etihad Airways logo">
       </div>
       <div class="partner-logo">
         <img src="images/oman-air-logo.png" alt="Oman Air logo">
